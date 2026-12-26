@@ -27,8 +27,8 @@ programmatische Figur (KEINE Illustration); **Standard-Vektor** = alte Grundgraf
 
 ## Kombinationsmatrix Figur × Welt × Timer-Stil
 
-- Kombinationen gesamt: 7290
+- Kombinationen gesamt: 8019
 - mit gemaltem Vollbild-Abenteuer (Story-Szene): 81
-- mit Bild-Hintergrund (Wiese): 810
-- Figur als Bild-Asset (Mira) in: 90 Kombinationen, Mesh-Renderer in allen Welten und Stilen
+- mit Bild-Hintergrund (Wiese): 891
+- Figur als Bild-Asset (Mira) in: 99 Kombinationen, Mesh-Renderer in allen Welten und Stilen
 - alle übrigen: dokumentierter Fallback (Vektor-Figur / prozedurale Welt)

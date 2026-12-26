@@ -6,8 +6,10 @@ import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 
 import '../../app/deps.dart';
 import '../../domain/catalog.dart';
+import '../../domain/timer_engine.dart';
 import '../../platform/apple_music_service.dart';
 import '../art/story/art_images.dart';
+import '../art/timers/teeth.dart';
 import '../widgets/character_sheet.dart';
 import '../art/visual/character_visual_painter.dart';
 import '../art/visual/world_visual_painter.dart';
@@ -659,9 +661,17 @@ class _Styles extends StatelessWidget {
             selected: d.settings.profile.style == s,
             locked: locked,
             label: context.isDe ? s.de : s.en,
-            onTap: () => locked
-                ? openPro(context)
-                : d.settings.updateProfile((p) => p.copyWith(style: s)),
+            onTap: () {
+              if (locked) {
+                openPro(context);
+                return;
+              }
+              d.settings.updateProfile((p) => p.copyWith(style: s));
+              // Zähneputzen: empfohlene Putzzeit 2 Minuten (nur wenn gerade nichts läuft)
+              if (s == TimerStyle.teeth && d.timer.status == TimerStatus.idle) {
+                d.timer.setDuration(const Duration(minutes: 2));
+              }
+            },
             child: CachedPreview(
               cacheKey: 'style:${s.name}',
               margin: const Offset(
@@ -715,6 +725,8 @@ class _StylePreview extends CustomPainter {
         RainbowPainter(fraction: 0.6).paint(canvas, sz);
       case TimerStyle.hourglass:
         HourglassPainter(fraction: 0.55, t: 0, calm: true).paint(canvas, sz);
+      case TimerStyle.teeth:
+        TeethPainter(fraction: 0.62, t: 0, calm: true).paint(canvas, sz);
       case TimerStyle.iceCream:
       case TimerStyle.candle:
       case TimerStyle.plant:

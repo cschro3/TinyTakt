@@ -8,6 +8,8 @@ import 'package:flutter/scheduler.dart';
 import '../../domain/catalog.dart';
 import '../../domain/timer_engine.dart';
 import '../art/celebration.dart';
+import '../art/timers/teeth.dart';
+import 'teeth_guide.dart';
 import '../art/rig.dart';
 import '../art/visual/character_visual_painter.dart';
 import '../painters/character_painter.dart' show Mood;
@@ -349,6 +351,37 @@ class _TimerStageState extends State<TimerStage>
               right: 0,
               bottom: side * 0.02,
               child: _figure(side * 0.3, t),
+            ),
+            if (widget.countdown != null) _countdown(side),
+          ],
+        );
+      case TimerStyle.teeth:
+        // Zähneputzen lernen: der Mund zeigt, wo geputzt wird; die Figur macht mit.
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: Padding(
+                padding: EdgeInsets.all(side * 0.03),
+                child: _bgPaint(
+                  painter: TeethPainter(fraction: frac, t: t, calm: calm),
+                ),
+              ),
+            ),
+            Positioned(
+              left: side * 0.04,
+              right: side * 0.30,
+              bottom: side * 0.025,
+              child: TeethGuide(
+                fraction: frac,
+                started: e.status != TimerStatus.idle,
+                finished: e.status == TimerStatus.finished,
+                side: side,
+              ),
+            ),
+            Positioned(
+              right: 0,
+              bottom: side * 0.02,
+              child: _figure(side * 0.26, t),
             ),
             if (widget.countdown != null) _countdown(side),
           ],

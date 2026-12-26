@@ -21,8 +21,9 @@ void main() {
     }
     expect(
       TimerStyle.values.where((s) => !s.pro).length,
-      3,
-      reason: 'drei freie Darstellungen bleiben',
+      4,
+      reason:
+          'vier freie Darstellungen: Kreis, Abenteuer, Füllstand, Zähne putzen',
     );
   });
 

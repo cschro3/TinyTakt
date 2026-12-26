@@ -1291,6 +1291,7 @@ enum TimerStyle {
   circle('Kreis', 'Circle', false),
   adventure('Abenteuer', 'Adventure', false),
   fill('Füllstand', 'Fill level', false),
+  teeth('Zähne putzen', 'Brush teeth', false),
   rainbow('Regenbogen', 'Rainbow', true),
   hourglass('Sanduhr', 'Hourglass', true),
   iceCream('Eis schmilzt', 'Melting ice cream', true),

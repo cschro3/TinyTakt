@@ -76,7 +76,7 @@ void main() {
         VisualRegistry.matrix().length,
         characters.length * backgrounds.length * TimerStyle.values.length,
       );
-      expect(TimerStyle.values.length, 10);
+      expect(TimerStyle.values.length, 11);
     },
   );
 }
